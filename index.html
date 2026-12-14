@@ -1,97 +1,149 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TravelWise - Climate Action</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelWise — Stay Within Your Travel Emissions Target | SDG 13</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-
-<header>
-    <h2>🌍 TravelWise</h2>
-    <p>SDG 13 - Climate Action</p>
-</header>
-
-<main>
-    <section class="hero">
-        <h1>Stay Within Your Travel Emissions Target</h1>
-        <p>Plan your journey and reduce your carbon emissions.</p>
-    </section>
-
-    <section class="container">
-        <h2>Travel Planner</h2>
-
-        <label>Emissions Target (kg CO₂e)</label>
-        <input type="number" id="target" value="1" min="0">
-
-        <div class="heading">
-            <h3>Travel Legs</h3>
-            <button onclick="addLeg()">+ Add Leg</button>
-        </div>
-
-        <div id="legs"></div>
-
-        <button class="calculate" onclick="calculateEmissions()">
-            Calculate Emissions
-        </button>
-    </section>
-
-    <section id="results" class="container" hidden>
-        <h2>Results</h2>
-
-        <div class="result-card">
-            <p>Total Emissions</p>
-            <h2 id="total">0 kg</h2>
-        </div>
-
-        <div class="result-card">
-            <p>Your Target</p>
-            <h2 id="targetResult">0 kg</h2>
-        </div>
-
-        <div id="status"></div>
-
-        <h3>Travel Breakdown</h3>
-        <div id="breakdown"></div>
-
-        <div id="suggestion" class="suggestion" hidden>
-            <h3>💡 Suggested Change</h3>
-            <p id="suggestionText"></p>
-            <h3 id="revised"></h3>
-        </div>
-    </section>
-
-    <section class="container">
-        <h2>Sample Emission Factors</h2>
-        <p>🚗 Car: 0.21 kg CO₂e/km</p>
-        <p>🚌 Bus: 0.10 kg CO₂e/km</p>
-        <p>🚇 Metro: 0.04 kg CO₂e/km</p>
-        <small>Illustrative values. Replace with official event factors if provided.</small>
-    </section>
-</main>
-
-<footer>
-    <p>TravelWise | Supporting SDG 13 Climate Action 🌱</p>
-</footer>
-
-<template id="legTemplate">
-    <div class="leg">
-        <label>Distance (km)</label>
-        <input type="number" class="distance" min="0" placeholder="Enter distance">
-
-        <label>Travel Mode</label>
-        <select class="mode">
-            <option value="car">Car</option>
-            <option value="bus">Bus</option>
-            <option value="metro">Metro</option>
-        </select>
-
-        <button onclick="removeLeg(this)">Remove</button>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-circle">🌍</div>
+      <span class="brand-name">TravelWise</span>
+      <span class="badge badge-green">SDG 13 - Climate Action</span>
+      <span class="badge badge-light">Event 4: Code the Shift</span>
     </div>
-</template>
+    <div class="topbar-actions">
+      <button type="button" class="pill-btn" onclick="loadSampleDemo()">Reset Demo (6km Car + 8km Metro)</button>
+      <button type="button" class="pill-btn pill-active" onclick="window.print()">Save Report / PDF</button>
+    </div>
+  </header>
 
-<script src="script.js"></script>
+  <main class="container">
+    <section class="hero">
+      <h1>Stay Within Your Travel Emissions Target</h1>
+      <p>Optimize multi-leg journeys and lower your carbon footprint to meet sustainable travel budgets.</p>
+    </section>
+
+    <div class="dashboard-grid">
+      <!-- COLUMN 1: JOURNEY PLANNER -->
+      <section class="card">
+        <h2>Journey Planner &amp; Target</h2>
+
+        <div class="target-box">
+          <div class="target-header">
+            <label for="targetInput">Emissions Target Limit</label>
+            <span class="gauge-mini">🎯</span>
+          </div>
+          <div class="target-controls">
+            <input type="range" id="targetSlider" min="0.2" max="5.0" step="0.05" value="1.00" />
+            <div class="number-wrap">
+              <input type="number" id="targetInput" min="0.05" max="50" step="0.05" value="1.00" />
+              <span>kg CO<sub>2</sub>e</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="legs-header">
+          <h3>Travel Legs</h3>
+          <span class="hint">Factors: Car 0.192 | Bus 0.105 | Metro 0.041</span>
+        </div>
+
+        <div id="legsContainer" class="legs-list"></div>
+
+        <div class="btn-stack">
+          <button type="button" class="btn btn-outline" onclick="addLeg('bus', 5)">+ Add Travel Leg</button>
+          <button type="button" class="btn btn-primary" onclick="evaluateTrip()">Calculate &amp; Optimize</button>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: ANALYTICS & CHARTS -->
+      <section class="card analytics-card">
+        <h2>Emissions Analytics &amp; Comparison</h2>
+
+        <div class="ring-wrapper">
+          <div id="progressRing" class="progress-ring">
+            <div class="ring-inner">
+              <span id="ringTotal" class="ring-value">1.480</span>
+              <span class="ring-unit">kg CO<sub>2</sub>e</span>
+              <span id="ringTargetText" class="ring-sub">/ 1.00 kg target</span>
+              <span id="ringPercent" class="ring-pct">148%</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="statusBanner" class="status-banner status-danger">
+          TARGET EXCEEDED by +0.480 kg CO<sub>2</sub>e
+        </div>
+
+        <div class="charts-row">
+          <div class="bar-chart-box">
+            <h4>Trip Comparison (kg CO<sub>2</sub>e)</h4>
+            <div class="bars-area">
+              <div class="bar-col">
+                <span id="barPlannedVal" class="bar-val">1.480</span>
+                <div id="barPlanned" class="bar bar-red" style="height: 100px;"></div>
+                <span class="bar-lbl">Planned<br/>Trip</span>
+              </div>
+              <div class="bar-col">
+                <span id="barTargetVal" class="bar-val">1.000</span>
+                <div id="barTarget" class="bar bar-amber" style="height: 68px;"></div>
+                <span class="bar-lbl">Target<br/>Budget</span>
+              </div>
+              <div class="bar-col">
+                <span id="barRevisedVal" class="bar-val">0.958</span>
+                <div id="barRevised" class="bar bar-green" style="height: 65px;"></div>
+                <span class="bar-lbl">Revised<br/>Plan</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="donut-box">
+            <h4>Modes Breakdown</h4>
+            <div id="modeDonut" class="mode-donut"></div>
+            <ul id="modeLegend" class="mode-legend"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: SMART RECOMMENDATION & IMPACT -->
+      <section class="card">
+        <h2>Smart Carbon Recommendation</h2>
+        <p class="sub-label">Single-Leg Optimizer</p>
+
+        <div id="recommendationBox" class="rec-card">
+          <!-- Populated dynamically by script.js -->
+        </div>
+
+        <h3 class="impact-title">Climate Impact</h3>
+        <div class="impact-list">
+          <div class="impact-item">
+            <span class="impact-icon">🌱</span>
+            <div>
+              <strong>Semester Savings</strong>
+              <p id="semesterImpact">~41.76 kg CO<sub>2</sub>e (if repeated 5x/week, 16 weeks)</p>
+            </div>
+          </div>
+          <div class="impact-item">
+            <span class="impact-icon">🌳</span>
+            <div>
+              <strong>Eco Equivalent</strong>
+              <p id="treeImpact">Equal to ~2.0 mature tree-years of absorption</p>
+            </div>
+          </div>
+          <div class="impact-item">
+            <span class="impact-icon">🛡️</span>
+            <div>
+              <strong>Budget Status</strong>
+              <p id="budgetImpact">+0.042 kg CO<sub>2</sub>e safely under target</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
