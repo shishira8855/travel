@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelWise - Climate Action</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h2>🌍 TravelWise</h2>
+    <p>SDG 13 - Climate Action</p>
+</header>
+
+<main>
+    <section class="hero">
+        <h1>Stay Within Your Travel Emissions Target</h1>
+        <p>Plan your journey and reduce your carbon emissions.</p>
+    </section>
+
+    <section class="container">
+        <h2>Travel Planner</h2>
+
+        <label>Emissions Target (kg CO₂e)</label>
+        <input type="number" id="target" value="1" min="0">
+
+        <div class="heading">
+            <h3>Travel Legs</h3>
+            <button onclick="addLeg()">+ Add Leg</button>
+        </div>
+
+        <div id="legs"></div>
+
+        <button class="calculate" onclick="calculateEmissions()">
+            Calculate Emissions
+        </button>
+    </section>
+
+    <section id="results" class="container" hidden>
+        <h2>Results</h2>
+
+        <div class="result-card">
+            <p>Total Emissions</p>
+            <h2 id="total">0 kg</h2>
+        </div>
+
+        <div class="result-card">
+            <p>Your Target</p>
+            <h2 id="targetResult">0 kg</h2>
+        </div>
+
+        <div id="status"></div>
+
+        <h3>Travel Breakdown</h3>
+        <div id="breakdown"></div>
+
+        <div id="suggestion" class="suggestion" hidden>
+            <h3>💡 Suggested Change</h3>
+            <p id="suggestionText"></p>
+            <h3 id="revised"></h3>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2>Sample Emission Factors</h2>
+        <p>🚗 Car: 0.21 kg CO₂e/km</p>
+        <p>🚌 Bus: 0.10 kg CO₂e/km</p>
+        <p>🚇 Metro: 0.04 kg CO₂e/km</p>
+        <small>Illustrative values. Replace with official event factors if provided.</small>
+    </section>
+</main>
+
+<footer>
+    <p>TravelWise | Supporting SDG 13 Climate Action 🌱</p>
+</footer>
+
+<template id="legTemplate">
+    <div class="leg">
+        <label>Distance (km)</label>
+        <input type="number" class="distance" min="0" placeholder="Enter distance">
+
+        <label>Travel Mode</label>
+        <select class="mode">
+            <option value="car">Car</option>
+            <option value="bus">Bus</option>
+            <option value="metro">Metro</option>
+        </select>
+
+        <button onclick="removeLeg(this)">Remove</button>
+    </div>
+</template>
+
+<script src="script.js"></script>
+</body>
+</html>
