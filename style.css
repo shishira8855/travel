@@ -1,0 +1,148 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f8f3;
+    color: #193329;
+}
+
+header {
+    background: #16734b;
+    color: white;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 {
+    margin: 0;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 20px;
+}
+
+.hero h1 {
+    color: #16734b;
+    font-size: 32px;
+}
+
+.container {
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+button {
+    background: #16734b;
+    color: white;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #10583a;
+}
+
+.calculate {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 16px;
+}
+
+.leg {
+    padding: 15px;
+    margin: 15px 0;
+    background: #f3f8f4;
+    border: 1px solid #dce9df;
+    border-radius: 8px;
+}
+
+.leg button {
+    background: #a94c40;
+}
+
+.result-card {
+    background: #e9f5ed;
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 8px;
+}
+
+#status {
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.good {
+    background: #d9f3df;
+    color: #176534;
+}
+
+.over {
+    background: #ffebd8;
+    color: #9a4b12;
+}
+
+.suggestion {
+    background: #fff5e5;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    background: #16734b;
+    color: white;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px;
+    }
+
+    header p {
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        margin: 15px;
+        padding: 18px;
+    }
+}
